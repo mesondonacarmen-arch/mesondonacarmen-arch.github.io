@@ -13,3 +13,7 @@ Pagina web del Meson Dona Carmen (Olvega, Soria).
 3. En `index.html` cambiar `data-menu-date="AAAA-MM-DD"` por la fecha de hoy: ese dia el boton Menu de hoy muestra la etiqueta NUEVO.
 
 Los codigos QR y los enlaces no cambian nunca.
+
+## Generar la imagen y el PDF del menu a partir de los platos
+
+La carpeta `_herramientas/menu/` (no se publica en la web) contiene el diseno del menu. Se rellena `menu.json` con los platos y se ejecuta `python3 menu.py` (necesita Playwright con Chromium y la fuente Crimson Text instalada); genera `menu_out.png`, `menu_out.jpg` y `menu_out.pdf`.

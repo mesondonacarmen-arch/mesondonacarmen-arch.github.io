@@ -311,7 +311,7 @@ try{navigator.clipboard.writeText(t).then(function(){toast('Código copiado.')},
 state=load();
 var mig=false;
 try{var H=location.hash||'';if(H.length>1){var P={};H.slice(1).split('&').forEach(function(kv){var i=kv.indexOf('=');if(i>0)P[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1))});
-if(!state&&P.m){var o=parseCode(P.m);if(o){var L=+P.l;state={id:o.id,name:(P.n||'').slice(0,20),stamps:o.stamps,redeemed:o.redeemed,c5:o.c5,w:o.w,last:(L>0&&L<=Date.now())?L:Date.now()};save();mig=true}}
+if(!state&&P.m){var o=parseCode(P.m);if(o){var L=(P.l===undefined||P.l==='')?NaN:+P.l;state={id:o.id,name:(P.n||'').slice(0,20),stamps:o.stamps,redeemed:o.redeemed,c5:o.c5,w:o.w,last:(L>=0&&L<=Date.now())?L:Date.now()};save();mig=true}}
 if(window.history&&history.replaceState)history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
 render(false);if(mig)toast('Tu tarjeta se ha pasado a la dirección nueva: '+state.stamps+' de '+NEED+' sellos.');
 })();

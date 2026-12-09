@@ -1,6 +1,38 @@
-{"y1":388,"y2":668,"y3":925,"ih":44,"m":16,
-"primeros":["Arroz meloso de setas y secreto","Garbanzos a la marinera","Ensaladilla rusa","Cogollos con boquerones y vinagreta de pimientos"],
-"segundos":["Merluza en salsa verde","Milanesa de ternera con parmentier","Huevos rellenos de carne picada","Solomillo de cerdo con salsa de frutos rojos"],
-"postres":["Tarta costrada","Torrija con miel o canela y azúcar","Arroz con leche casero","Manzana asada","Tarta contesa"],
-"precio":"22 €","incluye":"Se incluyen agua, vino, gaseosa y pan.",
-"aviso":["No disponemos de servicio de medio menú.","Toda consumición que no esté incluida se abonará aparte.","No se pueden pedir dos primeros ni dos segundos."]}
+{
+ "titulo": "HOY PARA COMER",
+ "s1": "DE LA CAZUELA",
+ "s2": "DEL FOGÓN DE DOÑA CARMEN",
+ "s3": "PARA REMATAR",
+ "y1": 388,
+ "y2": 668,
+ "y3": 925,
+ "ih": 42,
+ "m": 16,
+ "primeros": [
+  "Alubias negras",
+  "Garbanzos a la marinera",
+  "Ensaladilla rusa",
+  "Morrones con ventresca de atún",
+  "Cogollos con boquerones y vinagreta de pimientos"
+ ],
+ "segundos": [
+  "Merluza rebozada",
+  "Ternera a la plancha",
+  "Huevos rellenos de carne picada",
+  "Solomillo de cerdo al ajillo",
+  "Canelones de carne de cocido"
+ ],
+ "postres": [
+  "Tarta costrada",
+  "Arroz con leche casero",
+  "Manzana asada",
+  "Tarta contesa"
+ ],
+ "precio": "15",
+ "incluye": "IVA incluido · agua, vino, pan y café",
+ "aviso": [
+  "No disponemos de servicio de medio menú.",
+  "Toda consumición que no esté incluida se abonará aparte.",
+  "No se pueden pedir dos primeros ni dos segundos."
+ ]
+}

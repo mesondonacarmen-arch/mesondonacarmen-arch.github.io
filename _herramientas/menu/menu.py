@@ -2,6 +2,7 @@
 import json, asyncio, sys
 from playwright.async_api import async_playwright
 D=json.load(open('menu.json',encoding='utf-8'))
+def ps(t): return 37 if len(t)<=14 else (31 if len(t)<=26 else 27)
 def li(items,cls): return ''.join(f'<li class="{cls}"><i></i><span>{t}</span></li>' for t in items)
 html=f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><style>
 @font-face{{font-family:LB;font-weight:400;font-style:normal;src:url(assets/libre-baskerville-latin-400-normal.woff2)}}
@@ -40,12 +41,12 @@ ul.av li{{font-size:24px;min-height:25px;padding:0;line-height:25px;align-items:
 <svg class="frame" width="1024" height="1536" viewBox="0 0 1024 1536"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="18" y1="18" x2="1006" y2="1518"><stop offset="0" stop-color="#F6B3BA"/><stop offset=".38" stop-color="#F3BDC2"/><stop offset=".7" stop-color="#C2D7D6"/><stop offset="1" stop-color="#8CCBC8"/></linearGradient></defs>
 <path d="M46 18 H978 A28 28 0 0 0 1006 46 V1490 A28 28 0 0 0 978 1518 H46 A28 28 0 0 0 18 1490 V46 A28 28 0 0 0 46 18 Z" fill="none" stroke="url(#g)" stroke-width="4"/></svg>
 <img class="logo" src="assets/logo.png">
-<h1>MENÚ DEL DÍA</h1>
+<h1>{D.get('titulo','MENÚ DEL DÍA')}</h1>
 <svg class="sep" viewBox="0 0 666 10"><line x1="0" y1="5" x2="308" y2="5" stroke="#F2A9B2" stroke-width="2"/><line x1="350" y1="5" x2="666" y2="5" stroke="#8CCBC6" stroke-width="2"/><circle cx="329" cy="5" r="6" fill="#F6A1AB"/></svg>
 <div class="main">
-<div class="sec"><div class="pill p">PRIMEROS</div><ul style="--ih:{D['ih']}px;margin-top:{D['m']}px">{li(D['primeros'],'p')}</ul></div>
-<div class="sec"><div class="pill t fl" style="--lw:172px;--lc:#8CCBC6">SEGUNDOS</div><ul style="--ih:{D['ih']}px;margin-top:{D['m']}px">{li(D['segundos'],'t')}</ul></div>
-<div class="sec"><div class="pill p fl" style="--lw:170px;--lc:#F2A9B2">POSTRES</div><ul style="--ih:{D['ih']}px;margin-top:{D['m']}px">{li(D['postres'],'p')}</ul></div>
+<div class="sec"><div class="pill p" style="font-size:{ps(D.get('s1','PRIMEROS'))}px">{D.get('s1','PRIMEROS')}</div><ul style="--ih:{D['ih']}px;margin-top:{D['m']}px">{li(D['primeros'],'p')}</ul></div>
+<div class="sec"><div class="pill t fl" style="--lw:172px;--lc:#8CCBC6;font-size:{ps(D.get('s2','SEGUNDOS'))}px">{D.get('s2','SEGUNDOS')}</div><ul style="--ih:{D['ih']}px;margin-top:{D['m']}px">{li(D['segundos'],'t')}</ul></div>
+<div class="sec"><div class="pill p fl" style="--lw:170px;--lc:#F2A9B2;font-size:{ps(D.get('s3','POSTRES'))}px">{D.get('s3','POSTRES')}</div><ul style="--ih:{D['ih']}px;margin-top:{D['m']}px">{li(D['postres'],'p')}</ul></div>
 </div>
 <div class="dot" style="left:236px;top:1294px;background:#F6A1AB"></div><div class="dot" style="left:768px;top:1294px;background:#F6A1AB"></div>
 <div class="price"><svg width="507" height="122" viewBox="0 0 507 122"><path d="M16 2 H491 A14 14 0 0 0 505 16 V106 A14 14 0 0 0 491 120 H16 A14 14 0 0 0 2 106 V16 A14 14 0 0 0 16 2 Z" fill="none" stroke="#3E9C95" stroke-width="2"/><path d="M24 9 H483 A11 11 0 0 0 494 20 V102 A11 11 0 0 0 483 113 H24 A11 11 0 0 0 13 102 V20 A11 11 0 0 0 24 9 Z" fill="none" stroke="#8CCBC6" stroke-width="1.5"/></svg><b>{D['precio']}</b><em>{D['incluye']}</em></div>
@@ -59,6 +60,7 @@ async def main():
         b=await pw.chromium.launch(); ctx=await b.new_context(viewport={'width':1024,'height':1536},device_scale_factor=2)
         p=await ctx.new_page(); await p.goto('file:///home/claude/menu_build/menu_render.html'); await p.wait_for_timeout(500)
         await p.evaluate('document.fonts.ready')
+        await p.evaluate("document.querySelectorAll('.pill.fl').forEach(e=>{const w=e.offsetWidth;e.style.setProperty('--lw',Math.max(40,Math.min(172,(1024-w)/2-70))+'px')})")
         await p.screenshot(path='menu_out.png')
         await p.pdf(path='menu_out.pdf',width='1024px',height='1536px',print_background=True,page_ranges='1')
         await b.close()

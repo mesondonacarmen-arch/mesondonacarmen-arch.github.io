@@ -57,17 +57,17 @@ def ticket(c,ox,oy):
     c.setFont('NI',7); c.setFillColor(HexColor('#5B6B7C')); c.drawString(81*mm,y-3.4*mm,'Camarero/a'); c.setStrokeColor(HexColor('#9AA5B1')); c.setLineWidth(.4); c.line(80.5*mm,y-8*mm,W-3*mm,y-8*mm)
     cw=(W-9*mm)/2; lx=3*mm; rx=3*mm+cw+3*mm
     y0=top-22.5*mm
-    label(c,lx,y0,cw,menu['s1'] if False else 'PRIMEROS',PINK)
+    label(c,lx,y0,cw,'PRIMEROS',PINK)
     yb=rows(c,lx,y0-5*mm,cw,menu['primeros'],TPINK)
-    label(c,lx,yb-1.2*mm,cw,'POSTRES',PINK)
-    rows(c,lx,yb-1.2*mm-5*mm,cw,menu['postres'],TPINK)
-    label(c,rx,y0,cw,'SEGUNDOS',TEAL)
-    yr=rows(c,rx,y0-5*mm,cw,menu['segundos'],TTEAL)
-    label(c,rx,yr-1.2*mm,cw,'BEBIDAS / OBSERVACIONES',TEAL)
-    yy=yr-1.2*mm-4*mm-5.2*mm
+    label(c,lx,yb-1.2*mm,cw,'BEBIDAS / OBSERVACIONES',TEAL)
+    yy=yb-1.2*mm-4*mm-5.2*mm
     c.setStrokeColor(HexColor('#9AA5B1')); c.setLineWidth(.4)
     while yy>3*mm:
-        c.line(rx,yy,rx+cw,yy); yy-=5.4*mm
+        c.line(lx,yy,lx+cw,yy); yy-=5.4*mm
+    label(c,rx,y0,cw,'SEGUNDOS',TEAL)
+    yr=rows(c,rx,y0-5*mm,cw,menu['segundos'],TTEAL)
+    label(c,rx,yr-1.2*mm,cw,'POSTRES',PINK)
+    rows(c,rx,yr-1.2*mm-5*mm,cw,menu['postres'],TPINK)
     c.restoreState()
 
 c=canvas.Canvas(out,pagesize=(210*mm,297*mm))

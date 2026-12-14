@@ -9,26 +9,26 @@
  "ih": 42,
  "m": 16,
  "primeros": [
+  "Potaje de garbanzos y acelgas",
   "Paella mixta",
-  "Alubias negras con chorizo y oreja",
-  "Huevos rellenos de ensaladilla rusa",
-  "Sopa castellana",
-  "Ensalada templada de champiñones y bacon",
-  "Morrones asados con patatas"
+  "Migas a la pastora",
+  "Ensalada templada de setas y bacon"
  ],
  "segundos": [
-  "Albóndigas al Pedro Ximénez",
-  "Muslos de pollo al horno",
-  "Filete de ternera a la plancha con mantequilla de ajo y perejil",
-  "Entrecot (supl. 5 €)"
+  "Jamoncitos de pollo en salsa de almendras",
+  "Ternera a la pimienta",
+  "Lubina en tinta de calamar con patata cremosa",
+  "Lomo adobado a la plancha",
+  "Merluza rebozada"
  ],
  "postres": [
-  "Flan casero",
-  "Torrija",
-  "Cuajada con miel de Borobia"
+  "Cuajada",
+  "Natillas",
+  "Yogur natural",
+  "Fruta (melón o mandarina)"
  ],
- "precio": "22",
- "incluye": "IVA incluido · agua, vino y pan",
+ "precio": "15",
+ "incluye": "IVA incluido · agua, vino, pan y café",
  "aviso": [
   "No disponemos de servicio de medio menú.",
   "Toda consumición que no esté incluida se abonará aparte.",

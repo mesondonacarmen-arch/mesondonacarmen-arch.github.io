@@ -34,5 +34,74 @@
   "No disponemos de servicio de medio menú.",
   "Toda consumición que no esté incluida se abonará aparte.",
   "No se pueden pedir dos primeros ni dos segundos."
- ]
+ ],
+ "alergenos": {
+  "Potaje de garbanzos y acelgas": [
+   "AP"
+  ],
+  "Paella mixta": [
+   "CR",
+   "MO",
+   "PE",
+   "SU"
+  ],
+  "Migas a la pastora": [
+   "GL",
+   "SU"
+  ],
+  "Sopa castellana": [
+   "GL",
+   "HU",
+   "SU"
+  ],
+  "Ensalada templada de setas y bacon": [
+   "SU"
+  ],
+  "Jamoncitos de pollo en salsa de almendras": [
+   "GL",
+   "FC",
+   "SU"
+  ],
+  "Ternera a la pimienta": [
+   "GL",
+   "LA",
+   "SU"
+  ],
+  "Lubina en tinta de calamar con patata cremosa": [
+   "PE",
+   "LA",
+   "MO",
+   "SU"
+  ],
+  "Lomo adobado a la plancha": [
+   "SU"
+  ],
+  "Merluza rebozada": [
+   "GL",
+   "HU",
+   "PE"
+  ],
+  "Cuajada": [
+   "LA"
+  ],
+  "Natillas": [
+   "HU",
+   "LA"
+  ],
+  "Yogur natural": [
+   "LA"
+  ],
+  "Fruta (melón o mandarina)": []
+ },
+ "leyenda": {
+  "GL": "Gluten",
+  "CR": "Crustáceos",
+  "HU": "Huevos",
+  "PE": "Pescado",
+  "FC": "Frutos de cáscara",
+  "LA": "Lácteos",
+  "MO": "Moluscos",
+  "SU": "Sulfitos",
+  "AP": "Apio"
+ }
 }

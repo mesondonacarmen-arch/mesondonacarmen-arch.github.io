@@ -11,17 +11,17 @@ F='/usr/share/fonts/truetype/liberation/'
 pdfmetrics.registerFont(TTFont('N',F+'LiberationSansNarrow-Regular.ttf'))
 pdfmetrics.registerFont(TTFont('NB',F+'LiberationSansNarrow-Bold.ttf'))
 pdfmetrics.registerFont(TTFont('NI',F+'LiberationSansNarrow-Italic.ttf'))
-NAVY=HexColor('#19344F'); PINK=HexColor('#F6D3D3'); TEAL=HexColor('#CDE6E4'); GREY=HexColor('#9AA5B1'); WHITE=HexColor('#FFFFFF')
+NAVY=HexColor('#000000'); PINK=HexColor('#E4E4E4'); TEAL=HexColor('#E4E4E4'); GREY=HexColor('#7A7A7A'); WHITE=HexColor('#FFFFFF')
 
 menu=json.load(open(sys.argv[1] if len(sys.argv)>1 else 'menu.json',encoding='utf-8'))
 fecha=sys.argv[2] if len(sys.argv)>2 else ''
 out=sys.argv[3] if len(sys.argv)>3 else 'comandero_grande.pdf'
 fmt=sys.argv[4] if len(sys.argv)>4 else 'a5'
 CFG={
- 'a5':dict(W=143,H=200,sheet=(297,210),cols=2,rows=1,TOP=13,BOT=38,lab=6.4,labf=11.5,gap=1.6,rowgap=0.8,
-           sizes=[(12.5,8.6),(11.8,8.0),(11,7.4),(10.2,6.8),(9.4,6.2)],mesa=(62,30),hf=(17,11.5),pbox=(24,8.6),obs_lines=3,pad=5),
- 'a6':dict(W=100,H=141,sheet=(210,297),cols=2,rows=2,TOP=9,BOT=22,lab=4.8,labf=8.6,gap=1.2,rowgap=0.5,
-           sizes=[(10,6.6),(9.4,6.2),(9.0,5.8),(8.4,5.4),(8.0,5.0)],mesa=(36,17),hf=(13,9),pbox=(15,6),obs_lines=1,pad=3.5),
+ 'a5':dict(W=143,H=200,sheet=(297,210),cols=2,rows=1,TOP=13,BOT=38,lab=7.0,labf=13.5,gap=1.6,rowgap=0.8,
+           sizes=[(17,8.0),(16,8.0),(15,7.8),(14,7.6),(13,7.2),(12,6.8),(11,6.4),(10,6.0)],mesa=(62,30),hf=(20,13.5),pbox=(24,8.6),obs_lines=3,pad=5),
+ 'a6':dict(W=100,H=141,sheet=(210,297),cols=2,rows=2,TOP=9,BOT=22,lab=5.2,labf=9.8,gap=1.2,rowgap=0.5,
+           sizes=[(12.5,5.8),(12,5.8),(11.4,5.6),(10.8,5.4),(10,5.2),(9.2,5.0),(8.4,4.8)],mesa=(36,17),hf=(15,10.5),pbox=(15,6),obs_lines=1,pad=3.5),
 }[fmt]
 W,H=CFG['W']*mm,CFG['H']*mm; TOP=CFG['TOP']*mm; BOT=CFG['BOT']*mm; PADX=CFG['pad']*mm
 SECS=[('PRIMEROS',menu['primeros'],PINK),('SEGUNDOS',menu['segundos'],TEAL),('POSTRES',menu['postres'],PINK)]
@@ -55,7 +55,7 @@ def rows(c,y,items):
         for ln in lines:
             c.drawString(PADX+BW+2.6*mm,ty,ln); ty-=LH
         yy=y-rh-RG/2
-        c.setStrokeColor(HexColor('#D5DBE1')); c.setLineWidth(.3); c.setDash(1,1.2)
+        c.setStrokeColor(HexColor('#9A9A9A')); c.setLineWidth(.3); c.setDash(1,1.2)
         c.line(PADX+BW+2.6*mm,yy,W-PADX,yy); c.setDash()
         y-=rh+RG
     return y
@@ -81,7 +81,7 @@ def ticket(c,ox,oy):
     mw,mh=CFG['mesa'][0]*mm,CFG['mesa'][1]*mm
     c.setStrokeColor(NAVY); c.setLineWidth(1.8); c.setFillColor(WHITE)
     c.rect(W-3*mm-mw,3*mm,mw,mh,stroke=1,fill=1)
-    c.setFillColor(NAVY); c.setFont('NB',CFG['labf']); c.drawString(W-3*mm-mw+2*mm,3*mm+mh-CFG['labf']*0.34*1.0-2.2*mm,'MESA')
+    c.setFillColor(NAVY); c.setFont('NB',CFG['labf']*1.3); c.drawString(W-3*mm-mw+2*mm,3*mm+mh-CFG['labf']*1.3*0.8-0.6*mm,'MESA')
     # observaciones (izquierda, abajo)
     ow=W-2*PADX-mw-3*mm
     top_obs=3*mm+mh
@@ -92,8 +92,8 @@ def ticket(c,ox,oy):
     yy=top_obs-LAB-6.2*mm
     for i in range(n):
         c.line(PADX,yy,PADX+ow,yy); yy-=max(step,5.6*mm)
-    c.setFillColor(HexColor('#5B6B7C')); c.setFont('NI',7.6); c.drawString(PADX,4.2*mm,'Camarero/a')
-    c.setStrokeColor(GREY); c.line(PADX+15*mm,4*mm,PADX+ow,4*mm)
+    c.setFillColor(HexColor('#333333')); c.setFont('NI',8.6); c.drawString(PADX,4.2*mm,'Camarero/a')
+    c.setStrokeColor(GREY); c.line(PADX+17*mm,4*mm,PADX+ow,4*mm)
     c.restoreState()
 
 SW,SH=CFG['sheet']; cols,rws=CFG['cols'],CFG['rows']
@@ -102,7 +102,7 @@ ox0=(SW*mm-cols*W)/2; oy0=(SH*mm-rws*H)/2
 for r in range(rws):
     for k in range(cols):
         ticket(c,ox0+k*W,oy0+(rws-1-r)*H)
-c.setStrokeColor(HexColor('#C9CED4')); c.setLineWidth(.25); c.setDash(2,2)
+c.setStrokeColor(HexColor('#8A8A8A')); c.setLineWidth(.25); c.setDash(2,2)
 for r in range(rws+1): c.line(ox0-4*mm,oy0+r*H,ox0+cols*W+4*mm,oy0+r*H)
 for k in range(cols+1): c.line(ox0+k*W,oy0-4*mm,ox0+k*W,oy0+rws*H+4*mm)
 c.showPage(); c.save(); print('ok',out,fmt,'fuente',FS,'casilla mm',round(BH/mm,1))

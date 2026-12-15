@@ -9,24 +9,23 @@
  "ih": 42,
  "m": 16,
  "primeros": [
-  "Potaje de garbanzos y acelgas",
-  "Paella mixta",
-  "Migas a la pastora",
-  "Sopa castellana",
-  "Ensalada templada de setas y bacon"
+  "Potaje de garbanzos con acelgas",
+  "Judías verdes con patatas y refrito de ajo",
+  "Macarrones a la carbonara",
+  "Ensalada mixta"
  ],
  "segundos": [
-  "Jamoncitos de pollo en salsa de almendras",
-  "Ternera a la pimienta",
-  "Lubina en tinta de calamar con patata cremosa",
-  "Lomo adobado a la plancha",
+  "Lomo adobado con pimientos",
+  "Ternera a la plancha",
+  "Pollo asado al horno",
   "Merluza rebozada"
  ],
  "postres": [
-  "Cuajada",
-  "Natillas",
+  "Natillas (vainilla o chocolate)",
+  "Cuajada con miel de Borobia",
   "Yogur natural",
-  "Fruta (melón o mandarina)"
+  "Melón",
+  "Mandarina"
  ],
  "precio": "15",
  "incluye": "IVA incluido · agua, vino, pan y café",
@@ -36,62 +35,42 @@
   "No se pueden pedir dos primeros ni dos segundos."
  ],
  "alergenos": {
-  "Potaje de garbanzos y acelgas": [
+  "Potaje de garbanzos con acelgas": [
    "AP"
   ],
-  "Paella mixta": [
-   "CR",
-   "MO",
-   "PE",
-   "SU"
-  ],
-  "Migas a la pastora": [
-   "GL",
-   "SU"
-  ],
-  "Sopa castellana": [
+  "Judías verdes con patatas y refrito de ajo": [],
+  "Macarrones a la carbonara": [
    "GL",
    "HU",
-   "SU"
+   "LA"
   ],
-  "Ensalada templada de setas y bacon": [
-   "SU"
-  ],
-  "Jamoncitos de pollo en salsa de almendras": [
-   "GL",
-   "FC",
-   "SU"
-  ],
-  "Ternera a la pimienta": [
-   "GL",
-   "LA",
-   "SU"
-  ],
-  "Lubina en tinta de calamar con patata cremosa": [
+  "Ensalada mixta": [
+   "HU",
    "PE",
-   "LA",
-   "MO",
    "SU"
   ],
-  "Lomo adobado a la plancha": [
+  "Lomo adobado con pimientos": [
    "SU"
   ],
+  "Ternera a la plancha": [],
+  "Pollo asado al horno": [],
   "Merluza rebozada": [
    "GL",
    "HU",
    "PE"
   ],
-  "Cuajada": [
+  "Natillas (vainilla o chocolate)": [
+   "HU",
    "LA"
   ],
-  "Natillas": [
-   "HU",
+  "Cuajada con miel de Borobia": [
    "LA"
   ],
   "Yogur natural": [
    "LA"
   ],
-  "Fruta (melón o mandarina)": []
+  "Melón": [],
+  "Mandarina": []
  },
  "leyenda": {
   "GL": "Gluten",

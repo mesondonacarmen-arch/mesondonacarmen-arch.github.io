@@ -18,10 +18,10 @@ fecha=sys.argv[2] if len(sys.argv)>2 else ''
 out=sys.argv[3] if len(sys.argv)>3 else 'comandero_grande.pdf'
 fmt=sys.argv[4] if len(sys.argv)>4 else 'a5'
 CFG={
- 'a5':dict(W=143,H=200,sheet=(297,210),cols=2,rows=1,TOP=13,BOT=38,lab=7.0,labf=13.5,gap=1.6,rowgap=0.8,
-           sizes=[(17,8.0),(16,8.0),(15,7.8),(14,7.6),(13,7.2),(12,6.8),(11,6.4),(10,6.0)],mesa=(62,30),hf=(20,13.5),pbox=(24,8.6),obs_lines=3,pad=5),
+ 'a5':dict(W=143,H=200,sheet=(297,210),cols=2,rows=1,TOP=13,BOT=38,lab=6.6,labf=13.5,gap=1.4,rowgap=0.8,
+           sizes=[(17,8.0),(16,8.0),(15,7.8),(15,7.0),(14,6.8),(13,6.8),(12,6.8),(11,6.4),(10,6.0)],mesa=(62,30),hf=(20,13.5),pbox=(24,8.6),obs_lines=3,pad=5),
  'a6':dict(W=100,H=141,sheet=(210,297),cols=2,rows=2,TOP=9,BOT=22,lab=5.2,labf=9.8,gap=1.2,rowgap=0.5,
-           sizes=[(12.5,5.8),(12,5.8),(11.4,5.6),(10.8,5.4),(10,5.2),(9.2,5.0),(8.4,4.8)],mesa=(36,17),hf=(15,10.5),pbox=(15,6),obs_lines=1,pad=3.5),
+           sizes=[(12.5,5.8),(12,5.8),(11.4,5.6),(10.8,5.4),(10,5.2),(10,4.9),(9.2,5.0),(8.4,4.8)],mesa=(36,17),hf=(15,10.5),pbox=(15,6),obs_lines=1,pad=3.5),
 }[fmt]
 W,H=CFG['W']*mm,CFG['H']*mm; TOP=CFG['TOP']*mm; BOT=CFG['BOT']*mm; PADX=CFG['pad']*mm
 SECS=[('PRIMEROS',menu['primeros'],PINK),('SEGUNDOS',menu['segundos'],TEAL),('POSTRES',menu['postres'],PINK)]
@@ -33,7 +33,7 @@ def layout(fs,bh):
         tot+=LAB+GAP+GAP
         for it in items:
             n=len(simpleSplit(it,'N',fs,tw))
-            tot+=max(bh*mm,n*lh+1.6*mm)+RG
+            tot+=max(bh*mm,n*lh+1.0*mm)+RG
     return tot
 avail=H-TOP-BOT-3*mm
 for fs,bh in CFG['sizes']:
@@ -47,7 +47,7 @@ def label(c,y,text,fill):
 def rows(c,y,items):
     for it in items:
         lines=simpleSplit(it,'N',FS,TW)
-        rh=max(BH,len(lines)*LH+1.6*mm)
+        rh=max(BH,len(lines)*LH+1.0*mm)
         c.setStrokeColor(NAVY); c.setLineWidth(1.0); c.setFillColor(WHITE)
         c.rect(PADX,y-BH,BW,BH,stroke=1,fill=1)
         c.setFillColor(NAVY); c.setFont('N',FS)

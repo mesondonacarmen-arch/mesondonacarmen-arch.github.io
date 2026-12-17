@@ -9,22 +9,24 @@
  "ih": 42,
  "m": 16,
  "primeros": [
-  "Potaje de garbanzos con acelgas",
-  "Judías verdes con patatas y refrito de ajo",
-  "Macarrones a la carbonara",
-  "Ensalada mixta"
+  "Cocido completo (plato único)",
+  "Lentejas estofadas",
+  "Coliflor con mayonesa de ajo y pimentón",
+  "Revuelto de setas",
+  "Sopa de cocido",
+  "Cogollos con pimientos asados"
  ],
  "segundos": [
-  "Lomo adobado con pimientos",
-  "Ternera a la plancha",
-  "Pollo asado al horno",
-  "Merluza rebozada"
+  "Callos de ternera",
+  "Filete de merluza rebozada",
+  "Albóndigas con tomate",
+  "Pinchos morunos",
+  "Sepia a la plancha (supl. 6 €)"
  ],
  "postres": [
-  "Natillas (vainilla o chocolate)",
-  "Cuajada con miel de Borobia",
+  "Tarta contesa",
+  "Cuajada (con miel o azúcar)",
   "Yogur natural",
-  "Melón",
   "Mandarina"
  ],
  "precio": "15",
@@ -35,41 +37,57 @@
   "No se pueden pedir dos primeros ni dos segundos."
  ],
  "alergenos": {
-  "Potaje de garbanzos con acelgas": [
+  "Cocido completo (plato único)": [
+   "GL",
    "AP"
   ],
-  "Judías verdes con patatas y refrito de ajo": [],
-  "Macarrones a la carbonara": [
+  "Lentejas estofadas": [
+   "AP"
+  ],
+  "Coliflor con mayonesa de ajo y pimentón": [
+   "HU"
+  ],
+  "Revuelto de setas": [
+   "HU"
+  ],
+  "Sopa de cocido": [
    "GL",
-   "HU",
-   "LA"
+   "AP"
   ],
-  "Ensalada mixta": [
-   "HU",
-   "PE",
+  "Cogollos con pimientos asados": [
    "SU"
   ],
-  "Lomo adobado con pimientos": [
-   "SU"
+  "Callos de ternera": [
+   "GL",
+   "AP"
   ],
-  "Ternera a la plancha": [],
-  "Pollo asado al horno": [],
-  "Merluza rebozada": [
+  "Filete de merluza rebozada": [
    "GL",
    "HU",
    "PE"
   ],
-  "Natillas (vainilla o chocolate)": [
-   "HU",
-   "LA"
+  "Albóndigas con tomate": [
+   "GL",
+   "HU"
   ],
-  "Cuajada con miel de Borobia": [
+  "Pinchos morunos": [
+   "SU"
+  ],
+  "Sepia a la plancha (supl. 6 €)": [
+   "MO"
+  ],
+  "Tarta contesa": [
+   "GL",
+   "HU",
+   "LA",
+   "FC"
+  ],
+  "Cuajada (con miel o azúcar)": [
    "LA"
   ],
   "Yogur natural": [
    "LA"
   ],
-  "Melón": [],
   "Mandarina": []
  },
  "leyenda": {

@@ -54,7 +54,7 @@ li span{{flex:1}}
 .leg div{{display:flex;justify-content:center;gap:20px;height:31px;align-items:center;font-family:'Crimson Text','Libre Baskerville',serif;font-size:22px;color:#19344F}}
 .lg{{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}}
 .lg b{{width:26px;height:26px;line-height:23px}}
-{'.main{height:780px} .main ul{margin-left:222px;width:742px} .main li{font-size:31px;line-height:1.15;padding-top:2px;min-height:37px!important}' if AL else ''}
+{'.main{height:780px} .main ul{margin-left:222px;width:742px} .main li{font-size:31px;line-height:'+('1.12' if len(D['primeros'])+len(D['segundos'])+len(D['postres'])>=15 else '1.15')+';padding-top:'+('0' if len(D['primeros'])+len(D['segundos'])+len(D['postres'])>=15 else '2px')+';min-height:'+('35' if len(D['primeros'])+len(D['segundos'])+len(D['postres'])>=15 else '37')+'px!important}' if AL else ''}
 </style></head><body>
 <svg class="frame" width="1024" height="1536" viewBox="0 0 1024 1536"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="18" y1="18" x2="1006" y2="1518"><stop offset="0" stop-color="#F6B3BA"/><stop offset=".38" stop-color="#F3BDC2"/><stop offset=".7" stop-color="#C2D7D6"/><stop offset="1" stop-color="#8CCBC8"/></linearGradient></defs>
 <path d="M46 18 H978 A28 28 0 0 0 1006 46 V1490 A28 28 0 0 0 978 1518 H46 A28 28 0 0 0 18 1490 V46 A28 28 0 0 0 46 18 Z" fill="none" stroke="url(#g)" stroke-width="4"/></svg>

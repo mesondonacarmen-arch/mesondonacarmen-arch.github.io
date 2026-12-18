@@ -1,4 +1,4 @@
-# uso: python3 comandero_grande.py menu.json "mar 15 dic" salida.pdf [a5|a6]
+# uso: python3 comandero_grande.py menu.json "mar 15 dic" salida.pdf [a5|a6|bolsillo]
 import json, sys
 from reportlab.pdfgen import canvas
 from reportlab.lib.units import mm
@@ -20,6 +20,8 @@ fmt=sys.argv[4] if len(sys.argv)>4 else 'a5'
 CFG={
  'a5':dict(W=143,H=200,sheet=(297,210),cols=2,rows=1,TOP=13,BOT=38,lab=6.6,labf=13.5,gap=1.4,rowgap=0.8,
            sizes=[(17,8.0),(16,8.0),(15,7.8),(15,7.0),(14,6.8),(13,6.8),(12,6.8),(11,6.4),(10,6.0)],mesa=(62,30),hf=(20,13.5),pbox=(24,8.6),obs_lines=3,pad=5),
+ 'bolsillo':dict(W=85,H=135,sheet=(210,297),cols=2,rows=2,TOP=8.5,BOT=17.5,lab=4.4,labf=9,gap=0.8,rowgap=0.3,
+           sizes=[(12.5,6.2),(12,6.0),(11.4,5.8),(10.8,5.6),(10.4,5.5),(10,5.4),(9.6,5.2),(9,5.0),(8.4,4.8)],mesa=(28,13.5),hf=(13.5,9.6),pbox=(14,5.8),obs_lines=1,pad=3.2,obsoff=3.6),
  'a6':dict(W=100,H=141,sheet=(210,297),cols=2,rows=2,TOP=9,BOT=22,lab=5.2,labf=9.8,gap=1.2,rowgap=0.5,
            sizes=[(12.5,5.8),(12,5.8),(11.4,5.6),(10.8,5.4),(10,5.2),(10,4.9),(9.2,5.0),(8.4,4.8)],mesa=(36,17),hf=(15,10.5),pbox=(15,6),obs_lines=1,pad=3.5),
 }[fmt]
@@ -89,7 +91,7 @@ def ticket(c,ox,oy):
     c.setFillColor(NAVY); c.setFont('NB',CFG['labf']-0.6); c.drawString(PADX+2.2*mm,top_obs-LAB/2-(CFG['labf']-0.6)*0.33,'BEBIDAS / OBSERVACIONES')
     c.setStrokeColor(GREY); c.setLineWidth(.45)
     n=CFG['obs_lines']; step=(top_obs-LAB-3*mm-7*mm)/max(n,1) if n>1 else 0
-    yy=top_obs-LAB-6.2*mm
+    yy=top_obs-LAB-CFG.get('obsoff',6.2)*mm
     for i in range(n):
         c.line(PADX,yy,PADX+ow,yy); yy-=max(step,5.6*mm)
     c.setFillColor(HexColor('#333333')); c.setFont('NI',8.6); c.drawString(PADX,4.2*mm,'Camarero/a')

@@ -9,25 +9,25 @@
  "ih": 42,
  "m": 16,
  "primeros": [
-  "Cocido completo (plato único)",
-  "Lentejas estofadas",
-  "Coliflor con mayonesa de ajo y pimentón",
-  "Revuelto de setas",
+  "Ensaladilla rusa con huevo frito",
+  "Revuelto de setas con jamón",
   "Sopa de cocido",
-  "Cogollos con pimientos asados"
+  "Ensalada templada de champiñones y bacon",
+  "Potaje de garbanzos con acelgas",
+  "Caldereta de marisco"
  ],
  "segundos": [
-  "Callos de ternera",
-  "Filete de merluza rebozada",
-  "Albóndigas con tomate",
-  "Pinchos morunos",
-  "Sepia a la plancha (supl. 6 €)"
+  "Entrecot (supl. 6)",
+  "Sepia (supl. 6)",
+  "Carrillera a los 4 vinos",
+  "Pollo asado con patatas panadera",
+  "Albóndigas de ternera al Pedro Ximénez",
+  "Ventresca de bacalao"
  ],
  "postres": [
-  "Tarta contesa",
-  "Cuajada (con miel o azúcar)",
-  "Yogur natural",
-  "Mandarina"
+  "Yogur natural con fruta deshidratada",
+  "Arroz con leche casero",
+  "Natillas caseras con galleta"
  ],
  "precio": "15",
  "incluye": "IVA incluido · agua, vino, pan y café",
@@ -37,58 +37,61 @@
   "No se pueden pedir dos primeros ni dos segundos."
  ],
  "alergenos": {
-  "Cocido completo (plato único)": [
-   "GL",
-   "AP"
+  "Ensaladilla rusa con huevo frito": [
+   "HU",
+   "PE",
+   "SU"
   ],
-  "Lentejas estofadas": [
-   "AP"
-  ],
-  "Coliflor con mayonesa de ajo y pimentón": [
-   "HU"
-  ],
-  "Revuelto de setas": [
+  "Revuelto de setas con jamón": [
    "HU"
   ],
   "Sopa de cocido": [
    "GL",
    "AP"
   ],
-  "Cogollos con pimientos asados": [
+  "Ensalada templada de champiñones y bacon": [
    "SU"
   ],
-  "Callos de ternera": [
-   "GL",
+  "Potaje de garbanzos con acelgas": [
    "AP"
   ],
-  "Filete de merluza rebozada": [
-   "GL",
-   "HU",
-   "PE"
-  ],
-  "Albóndigas con tomate": [
-   "GL",
-   "HU"
-  ],
-  "Pinchos morunos": [
+  "Caldereta de marisco": [
+   "CR",
+   "MO",
+   "PE",
+   "AP",
    "SU"
   ],
-  "Sepia a la plancha (supl. 6 €)": [
+  "Entrecot (supl. 6)": [],
+  "Sepia (supl. 6)": [
    "MO"
   ],
-  "Tarta contesa": [
+  "Carrillera a los 4 vinos": [
+   "GL",
+   "AP",
+   "SU"
+  ],
+  "Pollo asado con patatas panadera": [],
+  "Albóndigas de ternera al Pedro Ximénez": [
    "GL",
    "HU",
+   "SU"
+  ],
+  "Ventresca de bacalao": [
+   "PE"
+  ],
+  "Yogur natural con fruta deshidratada": [
    "LA",
-   "FC"
+   "SU"
   ],
-  "Cuajada (con miel o azúcar)": [
+  "Arroz con leche casero": [
    "LA"
   ],
-  "Yogur natural": [
+  "Natillas caseras con galleta": [
+   "GL",
+   "HU",
    "LA"
-  ],
-  "Mandarina": []
+  ]
  },
  "leyenda": {
   "GL": "Gluten",

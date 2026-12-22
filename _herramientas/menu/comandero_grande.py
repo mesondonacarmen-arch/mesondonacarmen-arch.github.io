@@ -51,9 +51,9 @@ def rows(c,y,items):
         lines=simpleSplit(it,'N',FS,TW)
         rh=max(BH,len(lines)*LH+1.0*mm)
         c.setStrokeColor(NAVY); c.setLineWidth(1.0); c.setFillColor(WHITE)
-        c.rect(PADX,y-BH,BW,BH,stroke=1,fill=1)
+        c.rect(PADX,y-rh,BW,rh,stroke=1,fill=1)
         c.setFillColor(NAVY); c.setFont('N',FS)
-        ty=y-BH/2+(len(lines)-1)*LH/2-FS*0.34 if len(lines)>1 else y-BH/2-FS*0.34
+        ty=y-rh/2+(len(lines)-1)*LH/2-FS*0.34
         for ln in lines:
             c.drawString(PADX+BW+2.6*mm,ty,ln); ty-=LH
         yy=y-rh-RG/2

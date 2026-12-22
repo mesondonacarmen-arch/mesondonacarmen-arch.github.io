@@ -1,9 +1,9 @@
 # uso: python3 menu.py  (lee menu.json) -> menu_out.png/jpg/pdf
-import json, asyncio, sys
+import json, asyncio, sys, os
 from playwright.async_api import async_playwright
 D=json.load(open('menu.json',encoding='utf-8'))
 def ps(t): return 37 if len(t)<=14 else (31 if len(t)<=26 else 27)
-AL=D.get('alergenos',{}); ORD=['GL','CR','HU','PE','FC','LA','MO','SU','AP']
+AL=D.get('alergenos',{}); ORD=['GL','CR','HU','PE','FC','LA','MO','SU','AP','MU']
 def bd(t): return ''.join(f'<b>{c}</b>' for c in sorted(AL.get(t,[]),key=ORD.index))
 def li(items,cls): return ''.join(f'<li class="{cls}"><i></i><span>{t}</span>'+(f'<div class="al">{bd(t)}</div>' if AL else '')+'</li>' for t in items)
 USED=[c for c in ORD if any(c in v for v in AL.values())]
@@ -55,10 +55,12 @@ li span{{flex:1}}
 .lg{{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}}
 .lg b{{width:26px;height:26px;line-height:23px}}
 {'.main{height:780px} .main ul{margin-left:222px;width:742px} .main li{font-size:31px;line-height:'+('1.12' if len(D['primeros'])+len(D['segundos'])+len(D['postres'])>=15 else '1.15')+';padding-top:'+('0' if len(D['primeros'])+len(D['segundos'])+len(D['postres'])>=15 else '2px')+';min-height:'+('35' if len(D['primeros'])+len(D['segundos'])+len(D['postres'])>=15 else '37')+'px!important}' if AL else ''}
-</style></head><body>
+.wm{{z-index:90;pointer-events:none;position:absolute;left:512px;top:830px;width:{D.get('wm_w',760)}px;transform:translate(-50%,-50%);opacity:{D.get('wm_op',0.11)};mix-blend-mode:multiply}}
+{'.nopr .price,.nopr .dot{display:none} .nopr .leg{top:1196px} .nopr .sep2{top:1322px} .nopr .aviso{top:1334px} .nopr ul.av{top:1368px}' if D.get('sin_precio') else ''}
+</style></head><body{' class="nopr"' if D.get('sin_precio') else ''}>
 <svg class="frame" width="1024" height="1536" viewBox="0 0 1024 1536"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="18" y1="18" x2="1006" y2="1518"><stop offset="0" stop-color="#F6B3BA"/><stop offset=".38" stop-color="#F3BDC2"/><stop offset=".7" stop-color="#C2D7D6"/><stop offset="1" stop-color="#8CCBC8"/></linearGradient></defs>
 <path d="M46 18 H978 A28 28 0 0 0 1006 46 V1490 A28 28 0 0 0 978 1518 H46 A28 28 0 0 0 18 1490 V46 A28 28 0 0 0 46 18 Z" fill="none" stroke="url(#g)" stroke-width="4"/></svg>
-<img class="logo" src="assets/logo.png">
+{('<img class="wm" src="'+D['marca_agua']+'">') if D.get('marca_agua') else ''}<img class="logo" src="assets/logo.png">
 <h1>{D.get('titulo','MENÚ DEL DÍA')}</h1>
 <svg class="sep" viewBox="0 0 666 10"><line x1="0" y1="5" x2="308" y2="5" stroke="#F2A9B2" stroke-width="2"/><line x1="350" y1="5" x2="666" y2="5" stroke="#8CCBC6" stroke-width="2"/><circle cx="329" cy="5" r="6" fill="#F6A1AB"/></svg>
 <div class="main">
@@ -77,7 +79,7 @@ open('menu_render.html','w',encoding='utf-8').write(html)
 async def main():
     async with async_playwright() as pw:
         b=await pw.chromium.launch(); ctx=await b.new_context(viewport={'width':1024,'height':1536},device_scale_factor=2)
-        p=await ctx.new_page(); await p.goto('file:///home/claude/menu_build/menu_render.html'); await p.wait_for_timeout(500)
+        p=await ctx.new_page(); await p.goto('file://'+os.path.abspath('menu_render.html')); await p.wait_for_timeout(500)
         await p.evaluate('document.fonts.ready')
         await p.evaluate("document.querySelectorAll('.pill.fl').forEach(e=>{const w=e.offsetWidth;e.style.setProperty('--lw',Math.max(40,Math.min(172,(1024-w)/2-70))+'px')})")
         await p.screenshot(path='menu_out.png')

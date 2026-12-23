@@ -9,23 +9,23 @@
  "ih": 42,
  "m": 16,
  "primeros": [
-  "Lentejas estofadas",
-  "Patatas a la riojana",
-  "Crema de coliflor con crujiente de torrezno",
+  "Pochas con verduras",
+  "Judías verdes con patatas y zanahoria",
   "Ensalada mixta con ventresca de atún",
-  "Macarrones a la boloñesa"
+  "Patatas a la riojana"
  ],
  "segundos": [
+  "Entrecot (supl. 7)",
+  "Manitas de ministro con tomate",
+  "Picadillo con huevos y patatas",
   "Merluza a la romana",
-  "Pechuga de pollo con miel mostaza y puré de patata",
-  "Filete de cabeza de lomo con pimientos",
-  "Jarrete de cordero a la pastora (supl. 8)",
-  "Manitas de ministro con tomate"
+  "Filete de cabeza de lomo con pimientos"
  ],
  "postres": [
-  "Arroz con leche",
-  "Natillas",
-  "Mandarina"
+  "Tarta de queso con arándanos",
+  "Yogur natural",
+  "Arroz con leche casero",
+  "Fresas con nata"
  ],
  "precio": "15",
  "incluye": "IVA incluido · agua, vino, pan y café",
@@ -35,24 +35,25 @@
   "No se pueden pedir dos primeros ni dos segundos."
  ],
  "alergenos": {
-  "Lentejas estofadas": [
+  "Pochas con verduras": [
    "AP"
   ],
-  "Patatas a la riojana": [
-   "SU"
-  ],
-  "Crema de coliflor con crujiente de torrezno": [
-   "LA",
-   "AP"
-  ],
+  "Judías verdes con patatas y zanahoria": [],
   "Ensalada mixta con ventresca de atún": [
    "HU",
    "PE",
    "SU"
   ],
-  "Macarrones a la boloñesa": [
-   "GL",
+  "Patatas a la riojana": [
+   "SU"
+  ],
+  "Entrecot (supl. 7)": [],
+  "Manitas de ministro con tomate": [
    "AP",
+   "SU"
+  ],
+  "Picadillo con huevos y patatas": [
+   "HU",
    "SU"
   ],
   "Merluza a la romana": [
@@ -60,29 +61,21 @@
    "HU",
    "PE"
   ],
-  "Pechuga de pollo con miel mostaza y puré de patata": [
-   "MU",
-   "LA",
-   "SU"
-  ],
   "Filete de cabeza de lomo con pimientos": [],
-  "Jarrete de cordero a la pastora (supl. 8)": [
+  "Tarta de queso con arándanos": [
    "GL",
-   "AP",
-   "SU"
-  ],
-  "Manitas de ministro con tomate": [
-   "AP",
-   "SU"
-  ],
-  "Arroz con leche": [
-   "LA"
-  ],
-  "Natillas": [
    "HU",
    "LA"
   ],
-  "Mandarina": []
+  "Yogur natural": [
+   "LA"
+  ],
+  "Arroz con leche casero": [
+   "LA"
+  ],
+  "Fresas con nata": [
+   "LA"
+  ]
  },
  "leyenda": {
   "GL": "Gluten",

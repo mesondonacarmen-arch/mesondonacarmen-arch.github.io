@@ -17,7 +17,6 @@
  "segundos": [
   "Entrecot (supl. 7)",
   "Manitas de ministro con tomate",
-  "Picadillo con huevos y patatas",
   "Merluza a la romana",
   "Filete de cabeza de lomo con pimientos"
  ],
@@ -50,10 +49,6 @@
   "Entrecot (supl. 7)": [],
   "Manitas de ministro con tomate": [
    "AP",
-   "SU"
-  ],
-  "Picadillo con huevos y patatas": [
-   "HU",
    "SU"
   ],
   "Merluza a la romana": [

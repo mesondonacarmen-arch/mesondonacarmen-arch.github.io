@@ -6,28 +6,27 @@
  "y1": 388,
  "y2": 668,
  "y3": 925,
- "ih": 42,
- "m": 16,
+ "ih": 54,
+ "m": 18,
  "primeros": [
   "Pochas con verduras",
-  "Judías verdes con patatas y zanahoria",
-  "Ensalada mixta con ventresca de atún",
-  "Patatas a la riojana"
+  "Sopa castellana",
+  "Espárragos con miel mostaza",
+  "Ensalada templada de setas y bacon"
  ],
  "segundos": [
-  "Entrecot (supl. 7)",
+  "Jarrete de cordero",
   "Manitas de ministro con tomate",
-  "Merluza a la romana",
-  "Filete de cabeza de lomo con pimientos"
+  "Merluza al orio",
+  "Entrecot"
  ],
  "postres": [
-  "Tarta de queso con arándanos",
-  "Yogur natural",
-  "Arroz con leche casero",
+  "Tarta de queso y arándanos",
+  "Tarta helada de contesa",
   "Fresas con nata"
  ],
- "precio": "15",
- "incluye": "IVA incluido · agua, vino, pan y café",
+ "precio": "25",
+ "incluye": "IVA incluido · agua, vino, gaseosa y pan",
  "aviso": [
   "No disponemos de servicio de medio menú.",
   "Toda consumición que no esté incluida se abonará aparte.",
@@ -37,36 +36,39 @@
   "Pochas con verduras": [
    "AP"
   ],
-  "Judías verdes con patatas y zanahoria": [],
-  "Ensalada mixta con ventresca de atún": [
-   "HU",
-   "PE",
+  "Sopa castellana": [
+   "GL",
+   "HU"
+  ],
+  "Espárragos con miel mostaza": [
+   "MU",
    "SU"
   ],
-  "Patatas a la riojana": [
+  "Ensalada templada de setas y bacon": [
    "SU"
   ],
-  "Entrecot (supl. 7)": [],
+  "Jarrete de cordero": [
+   "AP",
+   "SU"
+  ],
   "Manitas de ministro con tomate": [
    "AP",
    "SU"
   ],
-  "Merluza a la romana": [
-   "GL",
-   "HU",
+  "Merluza al orio": [
    "PE"
   ],
-  "Filete de cabeza de lomo con pimientos": [],
-  "Tarta de queso con arándanos": [
+  "Entrecot": [],
+  "Tarta de queso y arándanos": [
    "GL",
    "HU",
    "LA"
   ],
-  "Yogur natural": [
-   "LA"
-  ],
-  "Arroz con leche casero": [
-   "LA"
+  "Tarta helada de contesa": [
+   "GL",
+   "HU",
+   "LA",
+   "FC"
   ],
   "Fresas con nata": [
    "LA"

@@ -6,71 +6,84 @@
  "y1": 388,
  "y2": 668,
  "y3": 925,
- "ih": 54,
- "m": 18,
+ "ih": 42,
+ "m": 16,
  "primeros": [
-  "Pochas con verduras",
-  "Sopa castellana",
-  "Espárragos con miel mostaza",
-  "Ensalada templada de setas y bacon"
+  "Garbanzos con migas de bacalao",
+  "Patatas a la importancia",
+  "Pimientos de piquillo rellenos de morcilla y manzana",
+  "Ensalada mixta",
+  "Arroz a la cubana"
  ],
  "segundos": [
-  "Jarrete de cordero",
-  "Manitas de ministro con tomate",
-  "Merluza al orio",
-  "Entrecot"
+  "Solomillo de cerdo a la miel-mostaza",
+  "Pinchos morunos de cerdo",
+  "Albóndigas con tomate",
+  "Lomo adobado con pimientos"
  ],
  "postres": [
-  "Tarta de queso y arándanos",
-  "Tarta helada de contesa",
-  "Fresas con nata"
+  "Tarta tiramisú",
+  "Tarta contesa",
+  "Cuajada (miel o azúcar)",
+  "Fruta: mandarina, melón o fresas con nata"
  ],
- "precio": "25",
- "incluye": "IVA incluido · agua, vino, gaseosa y pan",
+ "precio": "15",
+ "incluye": "IVA incluido · agua, vino, pan y café",
  "aviso": [
   "No disponemos de servicio de medio menú.",
   "Toda consumición que no esté incluida se abonará aparte.",
   "No se pueden pedir dos primeros ni dos segundos."
  ],
  "alergenos": {
-  "Pochas con verduras": [
+  "Garbanzos con migas de bacalao": [
+   "GL",
+   "PE",
    "AP"
   ],
-  "Sopa castellana": [
+  "Patatas a la importancia": [
+   "GL",
+   "HU",
+   "SU"
+  ],
+  "Pimientos de piquillo rellenos de morcilla y manzana": [
+   "SU"
+  ],
+  "Ensalada mixta": [
+   "HU",
+   "PE",
+   "SU"
+  ],
+  "Arroz a la cubana": [
+   "HU"
+  ],
+  "Solomillo de cerdo a la miel-mostaza": [
+   "MU"
+  ],
+  "Pinchos morunos de cerdo": [
+   "SU"
+  ],
+  "Albóndigas con tomate": [
    "GL",
    "HU"
   ],
-  "Espárragos con miel mostaza": [
-   "MU",
+  "Lomo adobado con pimientos": [
    "SU"
   ],
-  "Ensalada templada de setas y bacon": [
-   "SU"
-  ],
-  "Jarrete de cordero": [
-   "AP",
-   "SU"
-  ],
-  "Manitas de ministro con tomate": [
-   "AP",
-   "SU"
-  ],
-  "Merluza al orio": [
-   "PE"
-  ],
-  "Entrecot": [],
-  "Tarta de queso y arándanos": [
+  "Tarta tiramisú": [
    "GL",
    "HU",
    "LA"
   ],
-  "Tarta helada de contesa": [
+  "Tarta contesa": [
    "GL",
    "HU",
    "LA",
    "FC"
   ],
-  "Fresas con nata": [
+  "Cuajada (miel o azúcar)": [
+   "LA"
+  ],
+  "Fruta: mandarina, melón o fresas con nata": [
    "LA"
   ]
  },

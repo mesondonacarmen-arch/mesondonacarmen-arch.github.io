@@ -6,6 +6,12 @@ def ps(t): return 37 if len(t)<=14 else (31 if len(t)<=26 else 27)
 AL=D.get('alergenos',{}); ORD=['GL','CR','HU','PE','FC','LA','MO','SU','AP','MU']
 def bd(t): return ''.join(f'<b>{c}</b>' for c in sorted(AL.get(t,[]),key=ORD.index))
 def li(items,cls): return ''.join(f'<li class="{cls}"><i></i><span>{t}</span>'+(f'<div class="al">{bd(t)}</div>' if AL else '')+'</li>' for t in items)
+N=len(D['primeros'])+len(D['segundos'])+len(D['postres'])
+if N>=17: _fs,_lh,_pt,_mh=30,'1.1',0,33
+elif N>=15: _fs,_lh,_pt,_mh=31,'1.12',0,35
+else: _fs,_lh,_pt,_mh=31,'1.15',2,37
+ALCSS=('.main{height:780px} .main ul{margin-left:222px;width:742px} .main li{font-size:%dpx;line-height:%s;padding-top:%dpx;min-height:%dpx!important}'%(_fs,_lh,_pt,_mh)) if AL else ''
+
 USED=[c for c in ORD if any(c in v for v in AL.values())]
 LEG=D.get('leyenda',{})
 def leg():
@@ -54,7 +60,7 @@ li span{{flex:1}}
 .leg div{{display:flex;justify-content:center;gap:20px;height:31px;align-items:center;font-family:'Crimson Text','Libre Baskerville',serif;font-size:22px;color:#19344F}}
 .lg{{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}}
 .lg b{{width:26px;height:26px;line-height:23px}}
-{'.main{height:780px} .main ul{margin-left:222px;width:742px} .main li{font-size:31px;line-height:'+('1.12' if len(D['primeros'])+len(D['segundos'])+len(D['postres'])>=15 else '1.15')+';padding-top:'+('0' if len(D['primeros'])+len(D['segundos'])+len(D['postres'])>=15 else '2px')+';min-height:'+('35' if len(D['primeros'])+len(D['segundos'])+len(D['postres'])>=15 else '37')+'px!important}' if AL else ''}
+{ALCSS}
 .wm{{z-index:90;pointer-events:none;position:absolute;left:512px;top:830px;width:{D.get('wm_w',760)}px;transform:translate(-50%,-50%);opacity:{D.get('wm_op',0.11)};mix-blend-mode:multiply}}
 {'.nopr .price,.nopr .dot{display:none} .nopr .leg{top:1196px} .nopr .sep2{top:1322px} .nopr .aviso{top:1334px} .nopr ul.av{top:1368px}' if D.get('sin_precio') else ''}
 </style></head><body{' class="nopr"' if D.get('sin_precio') else ''}>
